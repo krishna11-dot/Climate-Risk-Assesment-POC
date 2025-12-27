@@ -1,0 +1,83 @@
+# LLM Model Configuration
+# Easily swap models without touching code
+
+llm_providers:
+  default: groq
+  fallback: openrouter
+  judge: groq
+
+models:
+  routing:
+    provider: groq
+    model: llama-3.1-8b-instant
+    temperature: 0.3
+    max_tokens: 4000
+
+  analysis:
+    provider: groq
+    model: llama-3.3-70b-versatile
+    temperature: 0.7
+    max_tokens: 4000
+
+  synthesis:
+    provider: groq
+    model: llama-3.3-70b-versatile
+    temperature: 0.6
+    max_tokens: 4000
+
+  judge:
+    provider: groq
+    model: llama-3.1-70b-versatile
+    temperature: 0.5
+    max_tokens: 4000
+
+  reflection:
+    provider: groq
+    model: llama-3.3-70b-versatile
+    temperature: 0.6
+    max_tokens: 4000
+
+  cot:
+    provider: groq
+    model: llama-3.3-70b-versatile
+    temperature: 0.5
+    max_tokens: 4000
+
+# Token limits per provider
+token_limits:
+  groq:
+    llama-3.1-8b-instant: 8000
+    llama-3.3-70b-versatile: 8000
+    llama-3.1-70b-versatile: 8000
+  openrouter:
+    # Free tier models - generous context
+    tngtech/tng-r1t-chimera:free: 164000
+    deepseek/deepseek-r1t-chimera:free: 164000
+    allenai/olmo-3.1-32b-think:free: 66000
+
+# Rate limits (for smart rate limiter)
+rate_limits:
+  groq:
+    llama-3.1-8b-instant:
+      rpm: 30  # requests per minute
+      rpd: 14400  # requests per day
+      tpm: 6000  # tokens per minute
+      tpd: 500000  # tokens per day
+    llama-3.3-70b-versatile:
+      rpm: 30
+      rpd: 1000  # MUCH LOWER - use sparingly
+      tpm: 12000
+      tpd: 100000
+    llama-3.1-70b-versatile:
+      rpm: 30
+      rpd: 1000
+      tpm: 12000
+      tpd: 100000
+  openrouter:
+    all_free_models:
+      rpm: 20
+      # Daily token limits vary by model
+      daily_token_limits:
+        deepseek/deepseek-r1t-chimera:free: 19500000000  # 19.5B
+        z-ai/glm-4.5-air:free: 12800000000  # 12.8B
+        allenai/olmo-3.1-32b-think:free: 5320000000  # 5.32B

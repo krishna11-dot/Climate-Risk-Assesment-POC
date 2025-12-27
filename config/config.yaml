@@ -1,0 +1,94 @@
+# API Configuration
+# IMPORTANT: Set these as environment variables or create a .env file
+api_keys:
+  newsapi: ${NEWSAPI_KEY}
+  groq: ${GROQ_API_KEY}
+  openrouter: ${OPENROUTER_API_KEY}
+
+# Model Configuration
+models:
+  supervisor:
+    provider: groq
+    model: llama-3.1-8b-instant
+    temperature: 0.3
+    max_tokens: 2000
+    
+  specialists:
+    provider: groq
+    model: llama-3.1-70b-versatile
+    temperature: 0.7
+    max_tokens: 4000
+    
+  synthesis:
+    provider: groq
+    model: llama-3.1-70b-versatile
+    temperature: 0.6
+    max_tokens: 4000
+    
+  judge:
+    provider: groq
+    model: llama-3.1-70b-versatile
+    temperature: 0.5
+    max_tokens: 2000
+    
+  reflection:
+    provider: groq
+    model: llama-3.1-70b-versatile
+    temperature: 0.7
+    max_tokens: 3000
+
+# News API Settings
+news_api:
+  max_articles: 20
+  language: en
+  sort_by: publishedAt
+  page_size: 20
+
+# Context Management
+context:
+  max_tokens_per_node: 4000
+  max_articles_per_specialist: 3
+  enable_context_pruning: true
+  summarization_threshold: 4000
+
+# Memory Settings
+memory:
+  short_term_limit: 10
+  long_term_enabled: true
+  storage_path: data/memory_storage
+
+# Human-in-the-Loop
+hitl:
+  enabled: false  # Set to true for development mode
+  interrupt_nodes:
+    - logistics_specialist
+    - manufacturing_specialist
+    - compliance_specialist
+    - cybersecurity_specialist
+    - synthesis
+
+# Guardrails
+guardrails:
+  max_retries: 3
+  enable_format_validation: true
+  enable_content_validation: true
+  fallback_on_failure: true
+
+# Success Criteria
+success_criteria:
+  business:
+    min_risk_identification_rate: 0.95
+    max_response_time_seconds: 30
+    require_actionable_recommendations: true
+    
+  technical:
+    min_article_precision: 0.90
+    min_risk_categorization_accuracy: 0.85
+    min_llm_format_compliance: 0.95
+
+# Logging
+logging:
+  level: INFO
+  log_llm_calls: true
+  log_retries: true
+  log_file: logs/supply_chain_risk.log
