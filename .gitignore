@@ -1,0 +1,28 @@
+# API Keys and Secrets
+.env
+*.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual Environments
+venv/
+.venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Data directories (runtime/learned data)
+data/rl/q_table.json
+data/memory_storage/*.json
+data/metrics/*.json
+
+# Logs
+*.log
