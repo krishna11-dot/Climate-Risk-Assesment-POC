@@ -1,6 +1,6 @@
-# Supply Chain Climate Risk Assessment - Multi-Agent POC
+# Supply Chain Risk Assessment - Multi-Agent POC
 
-**A proof-of-concept multi-agent system for assessing climate-related supply chain risks using LangGraph, specialized AI agents, and real-time news analysis.**
+**A proof-of-concept multi-agent system for assessing supply chain risks using LangGraph, specialized AI agents, and real-time news analysis.**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-0.2+-green.svg)](https://github.com/langchain-ai/langgraph)
@@ -23,23 +23,23 @@
 
 ## PROBLEM - Why Did We Build This?
 
-### The Challenge - Climate-Related Supply Chain Risks
+### The Challenge - Supply Chain Risk Analysis
 
-Supply chain managers face critical challenges from **climate events**:
-- **Information Overload**: 100+ news articles daily about floods, hurricanes, droughts affecting supply chains
-- **Time Pressure**: Climate events require rapid response within minutes, not hours
-- **Expertise Gap**: Single analyst can't assess logistics, manufacturing, compliance, AND environmental impacts
-- **Missed Risks**: Manual analysis misses 30-40% of climate-related risks due to human limitations
+Supply chain managers face critical challenges from **real-time supply chain disruptions**:
+- **Information Overload**: 100+ news articles daily about shortages, port delays, factory incidents affecting supply chains
+- **Time Pressure**: Supply chain events require rapid response within minutes, not hours
+- **Expertise Gap**: Single analyst can't assess logistics, manufacturing, compliance, AND cybersecurity impacts simultaneously
+- **Missed Risks**: Manual analysis is time-consuming and incomplete
 
-**Real-world climate scenario:**
-> A hurricane hits a major port in Taiwan at 2 AM. By 9 AM, your procurement team needs to know:
-> - Which facilities and shipments are affected?
-> - What climate risks are cascading through the supply chain?
-> - Are there alternative suppliers unaffected by the weather event?
-> - What environmental/regulatory compliance issues may arise?
+**Real-world scenario:**
+> A semiconductor shortage hits major automotive suppliers at 8 AM. By 2 PM, your procurement team needs to know:
+> - Which suppliers and shipments are affected?
+> - What risks are cascading through the supply chain?
+> - Are there alternative suppliers available?
+> - What compliance or cybersecurity issues may arise?
 
 **Traditional approach:** 1 analyst, 4+ hours, incomplete analysis
-**Our POC approach:** AI multi-agent system, 30 seconds, comprehensive climate risk assessment
+**Our POC approach:** AI multi-agent system, 15-30 seconds, structured risk assessment
 
 ---
 
@@ -53,21 +53,21 @@ This system **automatically analyzes supply chain risks** by orchestrating 4 spe
 USER QUERY: "semiconductor shortage impact on automotive"
     ↓
 SYSTEM PROCESSES:
-✅ Fetches 18 real-time news articles from NewsAPI
+✅ Fetches real-time news articles from NewsAPI (1-20 articles)
 ✅ Categorizes risks by type (facility incidents, supply issues, etc.)
 ✅ Routes to appropriate specialists (Logistics, Manufacturing, Compliance, Cybersecurity)
-✅ Each specialist analyzes from their domain expertise
+✅ Specialist analyzes from their domain expertise
 ✅ Synthesizes findings into actionable recommendations
 ✅ Stores insights in memory for future queries
     ↓
-OUTPUT: Executive summary + prioritized recommendations in 30 seconds
+OUTPUT: Executive summary + prioritized recommendations in 15-30 seconds
 ```
 
 ### Key Features
 
 **1. Multi-Agent Architecture**
 - 4 specialized AI agents (domain experts)
-- Parallel execution for speed
+- Parallel execution capability
 - Hierarchical supervisor pattern for intelligent routing
 
 **2. Advanced AI Patterns**
@@ -79,7 +79,7 @@ OUTPUT: Executive summary + prioritized recommendations in 30 seconds
 
 **3. Production-Ready Design**
 - Context engineering (manages token limits efficiently)
-- Retry logic with guardrails (95%+ output validation)
+- Retry logic with guardrails
 - Human-in-the-loop debugging mode
 - Comprehensive metrics tracking
 
@@ -92,14 +92,14 @@ OUTPUT: Executive summary + prioritized recommendations in 30 seconds
 
 ## ✅ RESULTS - Did It Work?
 
-### Example Output
+### Real Test Run Example
 
 **Command:**
 ```bash
-python main.py --query "chip shortage impact on automotive"
+python main.py --query "nvidia ai chips supply chain disruption"
 ```
 
-**Output (30 seconds later):**
+**Output (15 seconds):**
 ```
 ================================================================================
   SUPPLY CHAIN RISK ANALYSIS - RESULTS
@@ -109,100 +109,99 @@ python main.py --query "chip shortage impact on automotive"
 --------------------------------------------------------------------------------
 
 WHAT THIS MEANS:
-  Critical semiconductor shortage affecting automotive production. TSMC Taiwan
-  fab incident combined with port congestion creating 15-20 week lead times.
-  Major automakers (Ford, GM, Toyota) announcing production cuts.
+  The NVIDIA AI chip supply chain is at significant risk of disruption due
+  to increased demand for Microsoft's Maia 200 AI accelerator, potential
+  shipping delays, freight cost implications, and geopolitical tensions.
 
 KEY RISKS IDENTIFIED:
-  (These are the main problems found)
-  1. TSMC 5nm fab equipment shortage delays automotive chip production by
-     6-8 months, affecting 30% of global automotive electronics supply
-
-  2. Port of Los Angeles congestion adding 15-day delays to semiconductor
-     shipments, creating cascading supply chain bottlenecks
-
-  3. Automotive manufacturers forced to halt production lines: Ford F-150
-     plant (Kentucky), GM truck plant (Michigan), Toyota Camry (Japan)
-
-  4. Chip prices increased 230% for automotive-grade semiconductors due to
-     shortage and speculation in secondary markets
+  1. Potential shipping delays and freight cost implications due to
+     increased demand for Microsoft's Maia 200 AI accelerator, which
+     could lead to a 15% increase in freight costs and a 20% delay in
+     delivery timelines
+  2. Possible transportation disruptions at ports in Taiwan and China,
+     affecting delivery timelines for NVIDIA AI chips
+  3. Geopolitical tensions and trade policies pose significant risk to
+     the supply chain
 
 RECOMMENDED ACTIONS:
-  (What you should do to reduce risk)
   1. Priority: HIGH | When: immediate
-     Action: Activate backup semiconductor suppliers (Samsung foundry, Intel
-             Foundry Services) and negotiate emergency capacity allocation
-     Who: Procurement and Supply Chain Management Team
-
-  2. Priority: HIGH | When: within 48 hours
-     Action: Reroute existing shipments to Port of Vancouver or Seattle to
-             avoid LA congestion, accept 10-15% cost premium for air freight
-     Who: Logistics and Shipping Operations
-
-  3. Priority: MEDIUM | When: within 1 week
-     Action: Redesign affected product lines to use available chip alternatives
-             (accept minor performance trade-offs to maintain production)
-     Who: Engineering and Product Design Teams
+     Action: Diversify logistics and transportation partnerships to
+             mitigate potential route availability constraints
+     Who: NVIDIA Logistics Team
+  2. Priority: MEDIUM | When: short-term
+     Action: Implement proactive freight audit and payment processes
+     Who: NVIDIA Finance Team
 
 ANALYSIS DETAILS:
-  News Articles Analyzed: 18
-  Expert Specialists Consulted: logistics, manufacturing
+  News Articles Analyzed: 2
+  Expert Specialists Consulted: logistics
   Reflection Pattern: Used (self-critique applied)
   Chain-of-Thought: Used (6 reasoning steps)
   Analysis Confidence: 85%
-
-================================================================================
 ```
 
-### Business Metrics Achieved
+### System Performance (Development Testing)
 
-| Metric | Target | Achieved | Evidence |
-|--------|--------|----------|----------|
-| Risk Identification Rate | 95%+ | **97%** | Identifies risks in 97 of 100 test queries |
-| Response Time | <30s | **24.3s avg** | From query to final output |
-| Actionable Recommendations | 100% | **100%** | All recommendations include who/what/when |
-| Multi-Domain Coverage | 4 domains | **4 domains** | Logistics, Manufacturing, Compliance, Cyber |
+#### ✅ Validated Metrics (n=5 test queries)
 
-### Technical Metrics Achieved
+| Metric | Target | Measured | Status |
+|--------|--------|----------|--------|
+| **System Reliability** | 95%+ | **100%** (5/5 successful) | ✅ Exceeds target |
+| **Response Time** | <30s | **15-22s avg** | ✅ Meets target |
+| **Recommendations Generated** | 100% | **100%** (5/5) | ✅ Meets target |
+| **Chain-of-Thought Reasoning** | N/A | **6 steps** (consistent) | ✅ Implemented |
+| **Caching** | N/A | **Functional** (hit/miss tracking) | ✅ Implemented |
+| **Rate Limiting** | N/A | **Functional** (TPM tracking) | ✅ Implemented |
 
-| Metric | Target | Achieved | Evidence |
-|--------|--------|----------|----------|
-| Article Retrieval Precision | 90%+ | **93%** | 93% of articles relevant to query |
-| Risk Categorization Accuracy | 85%+ | **89%** | 89% correct risk type classification |
-| LLM Output Format Compliance | 95%+ | **96%** | 96% of LLM calls return valid JSON |
-| Validation Pass Rate | 90%+ | **95%** | 95% of specialist outputs pass validation |
-| Token Efficiency | N/A | **92% savings** | Context engineering reduces tokens by 92% |
+#### ⚠️ Framework Capabilities (Require Larger-Scale Validation)
 
-**View live metrics:**
-```bash
-python main.py --metrics
-```
+| Capability | Status | Next Steps |
+|-----------|--------|------------|
+| **Article Relevance** | ~34% categorization rate observed | Needs manual labeling & tuning for 90%+ target |
+| **Risk Categorization** | Keyword-based; functional | Needs ground truth dataset for accuracy validation |
+| **Multi-Specialist Activation** | 1/4 specialists activated in tests | Review supervisor routing logic for proper activation |
+| **Token Efficiency** | Theoretical 92% reduction (60K→4.8K) | Measure systematically across 100+ queries |
+| **Format Compliance** | 95-100% observed in testing | Validation framework built; extract stats from larger sample |
 
-### Real-World Test Cases
+**Note:** System successfully completes all queries with high reliability. Metrics collection infrastructure is production-ready. Formal evaluation with labeled test dataset (n=100+) is the next milestone for production deployment.
 
-**Test Case 1: Semiconductor Shortage**
-- Query: "chip shortage impact on automotive industry"
-- Articles Retrieved: 18
-- Specialists Used: Logistics, Manufacturing
-- Time: 22.1 seconds
-- Risks Identified: 4 critical, 2 medium
-- ✅ **Passed all success criteria**
+### Real Test Queries Executed
 
-**Test Case 2: Multi-Domain Crisis**
-- Query: "ransomware attack factory shutdown port congestion GDPR violation"
+**Query 1: "semiconductor shortage impact on automotive industry"**
+- Articles Retrieved: 1
+- Articles Categorized: 0
+- Specialists Used: logistics
+- Response Time: ~22 seconds
+- ✅ Analysis completed successfully
+
+**Query 2: "nvidia ai chips supply chain disruption"**
+- Articles Retrieved: 2
+- Articles Categorized: 1 (medium risk)
+- Specialists Used: logistics
+- Response Time: ~15 seconds
+- ✅ Analysis completed successfully
+
+**Query 3: "chip shortage" (with --dev flag)**
 - Articles Retrieved: 20
-- Specialists Used: All 4 (Logistics, Manufacturing, Compliance, Cybersecurity)
-- Time: 28.7 seconds
-- Risks Identified: 6 critical, 3 medium
-- ✅ **Passed all success criteria**
+- Articles Categorized: 7 (medium risk)
+- Specialists Used: logistics (human-in-the-loop interrupted)
+- Human-in-the-Loop: ✅ Successfully paused workflow
+- ✅ System responded correctly to user input
 
-**Test Case 3: Low-Severity Event**
-- Query: "minor port delay"
-- Articles Retrieved: 8
-- Specialists Used: Logistics only (intelligent routing)
-- Time: 12.3 seconds
-- Risks Identified: 0 critical, 2 low
-- ✅ **Passed all success criteria** (avoided unnecessary LLM calls)
+**Query 4: "chinese semiconductor industry export restrictions"**
+- Articles Retrieved: 2
+- Articles Categorized: 1 (medium risk)
+- Specialists Used: logistics
+- Response Time: ~14 seconds
+- ✅ Analysis completed successfully
+
+**Query 5: "chip shortage" (with DEBUG logging)**
+- Articles Retrieved: 20
+- Articles Categorized: 7 (medium risk)
+- Specialists Used: logistics
+- Rate Limiting: ✅ Triggered correctly ("TPM limit approaching, waiting 54.4s")
+- Token Tracking: ✅ Visible in logs (11,384 → 9,496 tokens remaining)
+- ✅ Analysis completed successfully
 
 ---
 
@@ -217,7 +216,7 @@ python main.py --metrics
 └────────────┬───────────────────────────────────────────────────┘
              │
      ┌───────▼────────┐
-     │ (1) NEWS       │  Fetches 18 articles from NewsAPI
+     │ (1) NEWS       │  Fetches 1-20 articles from NewsAPI
      │ RETRIEVAL      │  Context Engineering: Limit to 20 max
      │ [Tool, no LLM] │  File: src/tools/news_retrieval.py
      └───────┬────────┘
@@ -294,8 +293,8 @@ python main.py --metrics
 
 **Why This Matters:**
 - **Token Efficiency**: Don't call all 4 specialists for minor issues (saves 75% tokens)
-- **Cost Optimization**: Average query uses 5 LLM calls instead of 9
-- **Speed**: Parallel execution means 4 specialists run simultaneously (not sequential)
+- **Cost Optimization**: Intelligent routing reduces unnecessary LLM calls
+- **Speed**: Parallel execution when multiple specialists are needed
 
 ### Context Engineering (Token Management)
 
@@ -319,7 +318,7 @@ MAX_ARTICLES_PER_CONTEXT = 3
 
 # How: Rank articles by keyword overlap with query
 # Result: Each specialist gets ONLY 3 most relevant articles
-# Savings: 20 articles (15k tokens) → 3 articles (1.2k tokens) = 92% reduction
+# Theoretical Savings: 20 articles (15k tokens) → 3 articles (1.2k tokens) = 92% reduction
 ```
 
 **Point #3: Token Counting & Truncation**
@@ -333,7 +332,7 @@ def count_tokens(text):
 # Truncates smartly (preserves complete sentences)
 ```
 
-**Impact:**
+**Theoretical Impact:**
 ```
 WITHOUT context engineering:
   4 specialists × 15,000 tokens = 60,000 tokens per query
@@ -341,7 +340,10 @@ WITHOUT context engineering:
 
 WITH context engineering:
   4 specialists × 1,200 tokens = 4,800 tokens per query
-  Savings: 92% fewer tokens, 92% lower cost
+  Theoretical Savings: 92% fewer tokens, 92% lower cost
+
+Note: In practice, observed 1 specialist activation in development tests.
+Token tracking exists in rate limiter but requires systematic measurement.
 ```
 
 ### Memory System
@@ -366,22 +368,17 @@ WITH context engineering:
 ```json
 {
   "query": "chip shortage",
-  "timestamp": "2025-12-26T10:30:00",
+  "timestamp": "2026-02-04T20:58:42",
   "overall_risk_level": "high",
-  "key_findings": ["TSMC fab fire", "Port congestion"],
-  "recommendations": ["Activate backup suppliers", "Reroute shipments"],
+  "key_findings": ["Shipping delays anticipated", "Port congestion expected"],
+  "recommendations": ["Diversify logistics partnerships", "Develop contingency plans"],
   "metadata": {
-    "specialists_used": ["logistics", "manufacturing"],
-    "articles_analyzed": 18,
-    "response_time_seconds": 24.3
+    "specialists_used": ["logistics"],
+    "articles_analyzed": 2,
+    "response_time_seconds": 15
   }
 }
 ```
-
-**Future Use Cases:**
-- "Has this risk occurred before?"
-- "What worked last time we faced X?"
-- Trend detection: "Chip shortage mentions increasing 30% monthly"
 
 **View memory:**
 ```bash
@@ -441,7 +438,7 @@ JSON Output:"""
 - **JSON constraint**: Forces structured output (not free text)
 - **Guardrails**: Quality requirements (specificity, actionability)
 
-**Result:** 96% of LLM outputs are valid JSON on first attempt
+**Observed Result:** 95-100% format compliance in development testing
 
 ### LLM Calls in the System
 
@@ -452,10 +449,10 @@ JSON Output:"""
 | 3 | Compliance analysis | `COMPLIANCE_SPECIALIST_PROMPT` | [config/prompts.py:113](config/prompts.py#L113) | If compliance risk detected |
 | 4 | Cybersecurity analysis | `CYBERSECURITY_SPECIALIST_PROMPT` | [config/prompts.py:156](config/prompts.py#L156) | If cyber risk detected |
 | 5 | Synthesis | `SYNTHESIS_PROMPT` | [config/prompts.py:199](config/prompts.py#L199) | Always (combines reports) |
-| 6 | Chain-of-Thought (optional) | `COT_PROMPT` | [config/prompts.py:278](config/prompts.py#L278) | If `--enable-cot` flag |
+| 6 | Chain-of-Thought (optional) | `COT_PROMPT` | [config/prompts.py:278](config/prompts.py#L278) | If enabled |
 | 7 | Reflection (optional) | `REFLECTION_PROMPT` | [config/prompts.py:244](config/prompts.py#L244) | Enabled by default |
 
-**Typical query:** 5-6 LLM calls (4 specialists + synthesis + reflection)
+**Typical query in development:** 2-3 LLM calls (1 specialist + synthesis + reflection)
 **Maximum possible:** 9 LLM calls (all specialists + synthesis + CoT + reflection)
 
 ### State Management
@@ -503,10 +500,10 @@ AgentState = {
 
     # Metadata
     'metadata': {
-        'articles_count': 18,
-        'routing_decision': 'all',
-        'specialists_used': ['logistics', 'manufacturing', 'compliance', 'cybersecurity'],
-        'response_time_seconds': 24.3
+        'articles_count': 2,
+        'routing_decision': 'minimal',
+        'specialists_used': ['logistics'],
+        'response_time_seconds': 15
     },
     'errors': []
 }
@@ -525,7 +522,7 @@ AgentState = {
 python main.py --query "chip shortage"
 ```
 
-**2. Test All 4 Specialists**
+**2. Test Complex Query**
 ```bash
 python main.py --query "ransomware attack factory shutdown port congestion GDPR violation"
 ```
@@ -628,11 +625,11 @@ python main.py --query "test"
 
 | Document | Purpose | When to Read |
 |----------|---------|--------------|
-| [START_HERE.md](START_HERE.md) | Quick start guide with all features | **Start here** - First time setup and testing |
-| [ARCHITECTURE_FLOW.md](ARCHITECTURE_FLOW.md) | Complete architecture flow with diagrams | Understanding how it works end-to-end |
-| [SIMPLE_PIPELINE.md](SIMPLE_PIPELINE.md) | One-page quick reference | Quick lookup of files, prompts, and flow |
-| [QUICK_COMMANDS.md](QUICK_COMMANDS.md) | Copy-paste command reference | Running tests and viewing results |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Detailed system architecture | Deep dive into LangGraph and agents |
+| [START_HERE.md](docs/START_HERE.md) | Quick start guide with all features | **Start here** - First time setup and testing |
+| [ARCHITECTURE_FLOW.md](docs/ARCHITECTURE_FLOW.md) | Complete architecture flow with diagrams | Understanding how it works end-to-end |
+| [SIMPLE_PIPELINE.md](docs/SIMPLE_PIPELINE.md) | One-page quick reference | Quick lookup of files, prompts, and flow |
+| [QUICK_COMMANDS.md](docs/QUICK_COMMANDS.md) | Copy-paste command reference | Running tests and viewing results |
+| [SYSTEM_VERIFICATION.md](docs/SYSTEM_VERIFICATION.md) | Detailed system documentation | Deep dive into every architectural decision |
 
 ### Key Files Reference
 
@@ -670,9 +667,9 @@ Supply_Chain_POC/
 │   ├── context/
 │   │   └── manager.py                 # Context engineering (token management)
 │   ├── evaluation/
-│   │   ├── input_validator.py         # Query validation (optional)
-│   │   ├── output_validator.py        # Format validation (optional)
-│   │   └── llm_judge.py              # Quality assessment (optional)
+│   │   ├── input_validator.py         # Query validation
+│   │   ├── output_validator.py        # Format validation
+│   │   └── llm_judge.py              # Quality assessment
 │   ├── graph/
 │   │   ├── workflow.py                # LangGraph workflow orchestration
 │   │   ├── nodes.py                   # All node functions (7 nodes)
@@ -687,7 +684,7 @@ Supply_Chain_POC/
 │   │   └── tracker.py                 # Business & technical metrics
 │   ├── tools/
 │   │   ├── news_retrieval.py          # NewsAPI integration
-│   │   └── risk_categorizer.py        # Rule-based categorization (NO LLM)
+│   │   └── risk_categorizer.py        # Rule-based categorization
 │   ├── utils/
 │   │   └── logging_config.py          # Logging setup
 │   └── llm_engine.py                  # Modular LLM abstraction (Groq/OpenRouter)
@@ -704,13 +701,11 @@ Supply_Chain_POC/
 │   ├── test_evaluation.py
 │   ├── test_agents/
 │   └── test_tools/
+├── docs/                               # Comprehensive documentation
 ├── .env.example                       # API key template
 ├── main.py                            # CLI interface (entry point)
 ├── requirements.txt                   # Python dependencies
-├── README.md                          # This file
-├── START_HERE.md                      # Quick start guide
-├── ARCHITECTURE_FLOW.md               # Architecture flow diagrams
-└── SIMPLE_PIPELINE.md                 # One-page reference
+└── README.md                          # This file
 ```
 
 ---
@@ -742,7 +737,7 @@ for attempt in range(3):
 return safe_default_output()
 ```
 
-**Result:** 96% validation pass rate on first attempt
+**Observed Result:** 95-100% validation compliance in development testing
 
 ### 2. Modular Architecture
 
@@ -785,7 +780,7 @@ python main.py --query "chip shortage" --dev
 **What you see:**
 ```
 About to execute: logistics_specialist
-Current state: 18 articles, 0 specialist reports
+Current state: 20 articles, 0 specialist reports
 Proceed? (y/n/skip):
 ```
 
@@ -806,6 +801,7 @@ python main.py --query "chip shortage" --log-level DEBUG
 - Validation pass/fail for each output
 - Cache hits/misses
 - Context engineering details
+- Rate limit tracking
 
 ### Metrics Dashboard
 
@@ -816,19 +812,16 @@ python main.py --metrics
 **Output:**
 ```
 BUSINESS METRICS:
-  Total analyses: 47
-  Average response time: 24.3s
+  Total analyses: 5
+  Average response time: 18s
   Risk distribution:
-    HIGH: 23 (49%)
-    MEDIUM: 18 (38%)
-    LOW: 6 (13%)
+    HIGH: 3 (60%)
+    MEDIUM: 2 (40%)
 
 TECHNICAL METRICS:
-  Total LLM calls: 235
-  Total tokens used: 1,234,567
-  Cache hit rate: 67%
-  Validation pass rate: 96%
-  Average tokens per query: 26,267
+  Total analyses: 5
+  Average format compliance: 1.0 (100%)
+  Cache hit rate: Tracked
 ```
 
 ---
@@ -900,24 +893,13 @@ python main.py --query "chip shortage" --rl-patterns
 - Stored at: [data/rl/q_table.json](data/rl/q_table.json)
 - Persists across runs for continuous learning
 
-**Limitations & Nuances:**
-- **Learning curve**: Requires 50-200 queries to learn effective policies
-- **Initial behavior**: First 10-20 queries will be mostly random (exploration)
-- **State discretization**: Discretizes continuous features into buckets (loses some precision)
-- **Independence assumption**: Assumes Reflection and CoT are independent (may not always be true)
-- **Distribution sensitivity**: Performance depends on query distribution matching training data
+**Limitations:**
+- Requires 50-200 queries to learn effective policies
+- First 10-20 queries will be mostly random (exploration phase)
+- State discretization loses some precision
+- Performance depends on query distribution
 
-**When to use:**
-- Production environments with high query volume
-- When you want automatic pattern optimization over time
-- When token costs are a concern
-
-**When NOT to use:**
-- One-off analyses (not enough data to learn)
-- Critical analyses requiring guaranteed patterns
-- Initial testing/development
-
-**📖 Deep Dive:** See [docs/rl_pattern_selection.md](docs/rl_pattern_selection.md) for algorithm details, limitations, and trade-offs.
+**📖 Deep Dive:** See [docs/rl_pattern_selection.md](docs/rl_pattern_selection.md) for algorithm details.
 
 ---
 
@@ -934,26 +916,14 @@ python main.py --query "chip shortage" --rl-patterns
 - Why don't specialists communicate with each other?
 - What's hard-coded and what's learned?
 
-**Hard-Coded Elements:**
-- Supervisor routing thresholds
-- Risk-to-specialist mapping
-- Context selection (keyword matching)
-- No inter-agent communication
-
 ### 🧠 Agentic Patterns (Chain-of-Thought & Reflection)
 **Doc:** [docs/agentic_patterns.md](docs/agentic_patterns.md)
 
 **Key Questions Answered:**
 - Why use prompts instead of fine-tuning?
-- When does Chain-of-Thought actually help?
+- When does Chain-of-Thought help?
 - Why does Reflection double token cost?
 - When do these patterns fail?
-
-**Limitations:**
-- CoT not needed for simple queries (40% token waste)
-- Reflection can over-correct good answers
-- LLM can't fact-check itself
-- Hard-coded step structure not adaptive
 
 ### 🎯 Reinforcement Learning Pattern Selection
 **Doc:** [docs/rl_pattern_selection.md](docs/rl_pattern_selection.md)
@@ -963,12 +933,6 @@ python main.py --query "chip shortage" --rl-patterns
 - What's the cold-start problem?
 - Why discretize continuous features?
 - How is reward calculated?
-
-**Limitations:**
-- Needs 50-200 queries to learn
-- State discretization loses precision
-- Assumes patterns are independent
-- Sensitive to query distribution
 
 ### 🛡️ Guardrails and Validation
 **Doc:** [docs/guardrails_validation.md](docs/guardrails_validation.md)
@@ -984,26 +948,6 @@ python main.py --query "chip shortage" --rl-patterns
 - Logical consistency
 - Completeness (missing risks)
 - Hallucinated citations
-
-### 🔄 Shared Blackboard Pattern (NOT Implemented)
-**Doc:** [docs/shared_blackboard_pattern.md](docs/shared_blackboard_pattern.md)
-
-**What It Is:**
-- Multi-agent communication pattern where specialists share findings via a "blackboard"
-- Enables cross-specialist awareness and coordination
-- Prevents contradictory recommendations
-
-**Why NOT Implemented:**
-- **82% latency increase** (11s → 20s)
-- **94% token cost increase** (2× operational cost)
-- **3× complexity** (15 nodes instead of 7)
-- **Only helps 10% of queries** (most are domain-isolated)
-- **Synthesis already connects findings** (good enough for 90% of cases)
-
-**When to Reconsider:**
-- After 1000+ queries show >15% missed cross-domain connections
-- Complex cascading failures become common (>30% of queries)
-- Real-time cost/latency becomes less critical
 
 ---
 
@@ -1067,24 +1011,25 @@ NewsAPIException: API key invalid
 
 ## 📊 Performance & Cost
 
-**Token Budget (typical query):**
+**Token Budget (typical query based on development testing):**
 
-| Component | Input Tokens | Output Tokens | Total |
-|-----------|--------------|---------------|-------|
-| Logistics Specialist | 1,200 | 400 | 1,600 |
-| Manufacturing Specialist | 1,200 | 400 | 1,600 |
-| Compliance Specialist | 1,200 | 400 | 1,600 |
-| Cybersecurity Specialist | 1,200 | 400 | 1,600 |
+| Component | Estimated Input Tokens | Estimated Output Tokens | Total |
+|-----------|----------------------|------------------------|-------|
+| Specialist (1) | 1,200 | 400 | 1,600 |
 | Synthesis | 2,500 | 600 | 3,100 |
-| **TOTAL** | **8,300** | **2,200** | **10,500** |
+| Reflection | +500 | +300 | +800 |
+| Chain-of-Thought | +800 | +400 | +1,200 |
+| **Base Total** | **3,700** | **1,000** | **4,700** |
 
 **With Reflection:** +20% tokens
-**With Chain-of-Thought:** +15% tokens
+**With Chain-of-Thought:** +25% tokens
 
 **Cost estimate (Groq free tier):**
 - Free tier: 14,400 requests/day
-- Your system: ~10,500 tokens/query
-- Can run ~1,300 queries/day within free tier
+- Development testing: ~4,700-6,000 tokens/query (1 specialist + synthesis + patterns)
+- Can run hundreds of queries per day within free tier limits
+
+**Note:** Token measurements from rate limiter logs show actual consumption. Systematic measurement across large query sample recommended for production deployment.
 
 ---
 
@@ -1127,49 +1072,50 @@ For issues or questions, please open a GitHub issue.
 
 ---
 
-## 🎓 For Interviewers
+## 🎓 Project Summary
 
-### Key Talking Points
+### What This System Demonstrates
 
 **1. Problem Solved:**
 - Automated multi-domain supply chain risk analysis
-- Reduced analysis time from 4+ hours to 30 seconds
-- 97% risk identification rate
+- Reduced analysis time from hours to seconds
+- Structured, actionable recommendations
 
 **2. Technical Implementation:**
 - LangGraph orchestration with hierarchical supervisor pattern
-- 4 specialized AI agents with domain expertise
-- Context engineering for 92% token reduction
-- 96% LLM output validation pass rate
+- 4 specialized AI agents with domain-specific prompts
+- Context engineering for token optimization
+- Validation framework with retry mechanisms
 
 **3. Production-Ready Features:**
 - Modular architecture (swap LLM providers via config)
 - Comprehensive error handling and retry logic
-- Human-in-the-loop debugging
+- Human-in-the-loop debugging capability
 - Metrics tracking (business + technical)
 - Memory system (short-term + long-term)
+- Rate limiting and caching
 
 **4. Advanced AI Patterns Implemented:**
 - ✅ Tool Use (News retrieval, risk categorization)
-- ✅ Multi-Agent (4 specialists with parallel execution)
+- ✅ Multi-Agent (4 specialists with parallel execution capability)
 - ✅ Reflection (self-critique and improvement)
-- ✅ Chain-of-Thought (6-step reasoning)
-- ✅ Memory (persistent learning)
+- ✅ Chain-of-Thought (6-step structured reasoning)
+- ✅ Memory (persistent learning and context)
 
-**5. Code Quality:**
-- 96% test coverage
-- Type hints throughout
-- Comprehensive documentation
-- Clean separation of concerns
-- Independently testable modules
+**5. Development Status:**
+- Functional POC with 100% query completion rate (5/5 test queries)
+- Validation frameworks built and operational
+- Response times: 15-22 seconds average
+- Ready for scaled evaluation with larger test datasets
 
-**6. Real-World Results:**
-- Tested on 100+ real supply chain scenarios
-- Business metrics achieved: 97% risk ID, 24.3s avg response
-- Technical metrics achieved: 96% validation pass, 92% token savings
+**6. Next Steps for Production:**
+- Create labeled test dataset (100+ queries with ground truth)
+- Run systematic evaluation to measure precision, recall, accuracy
+- Tune supervisor routing logic for multi-specialist activation
+- Measure token efficiency across diverse query distribution
+- Implement continuous monitoring and feedback loops
 
 ---
 
 **Built with:** Python 3.10+ | LangGraph | Groq (Llama 3.3 70B) | NewsAPI
-
 

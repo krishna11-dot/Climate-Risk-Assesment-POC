@@ -228,6 +228,7 @@ class LogisticsSpecialist(BaseAgent):
     def analyze(self, state):
         # Same structure as Manufacturing, Compliance, Cybersecurity
         # Only difference: prompts
+        
 ```
 
 **Why redundant?**
